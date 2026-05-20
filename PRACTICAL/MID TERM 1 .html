@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculator</title>
+</head>
+<body>
+
+  <h2>Simple Calculator</h2>
+
+  <!-- Input fields -->
+  <label>Enter First Number:</label>
+  <input type="number" id="num1"><br><br>
+
+  <label>Enter Second Number:</label>
+  <input type="number" id="num2"><br><br>
+
+  <!-- Button -->
+  <button onclick="calculate()">Calculate</button>
+
+  <!-- Output -->
+  <h3 id="result"></h3>
+
+  <script>
+    function calculate() {
+      // Get values
+      let n1 = parseFloat(document.getElementById("num1").value);
+      let n2 = parseFloat(document.getElementById("num2").value);
+
+      // Perform operations
+      let sum = n1 + n2;
+      let diff = n1 - n2;
+      let product = n1 * n2;
+
+      // Display result
+      document.getElementById("result").innerHTML =
+        "Sum: " + sum + "<br>" +
+        "Difference: " + diff + "<br>" +
+        "Product: " + product;
+    }
+  </script>
+
+</body>
+</html>
