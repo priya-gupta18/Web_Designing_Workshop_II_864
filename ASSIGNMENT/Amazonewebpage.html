@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Amazon Clone</title>
+</head>
+<body style="margin:0; font-family:Arial, sans-serif;">
+
+    <!-- Header -->
+    <div style="background-color:#131921; color:white; padding:15px; display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="margin:0;">Amazon</h2>
+
+        <div>
+            <input type="text" id="searchBox"
+                   placeholder="Search products"
+                   style="padding:8px; width:250px;">
+            <button onclick="searchProduct()"
+                    style="padding:8px; background-color:#febd69; border:none; cursor:pointer;">
+                Search
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div style="padding:20px; text-align:center;">
+        <h1>Welcome to Amazon</h1>
+
+        <div style="border:1px solid #ddd; padding:20px; width:300px; margin:auto;">
+            <img src="https://via.placeholder.com/250"
+                 alt="Product"
+                 style="width:100%;">
+
+            <h3>Wireless Headphones</h3>
+            <p>Price: ₹1,999</p>
+
+            <button onclick="addToCart()"
+                    style="background-color:#ffd814; border:none; padding:10px 20px; cursor:pointer;">
+                Add to Cart
+            </button>
+        </div>
+
+        <p id="message" style="color:green; font-weight:bold;"></p>
+    </div>
+
+    <!-- Footer -->
+    <div style="background-color:#232f3e; color:white; text-align:center; padding:15px; margin-top:30px;">
+        <p>© 2026 Amazon Clone | Contact Us | Privacy Policy</p>
+    </div>
+
+    <script>
+        function addToCart() {
+            document.getElementById("message").innerHTML =
+                "Product added to cart successfully!";
+        }
+
+        function searchProduct() {
+            let product = document.getElementById("searchBox").value;
+
+            if(product === "") {
+                alert("Please enter a product name.");
+            } else {
+                alert("Searching for: " + product);
+            }
+        }
+    </script>
+
+</body>
+</html>
