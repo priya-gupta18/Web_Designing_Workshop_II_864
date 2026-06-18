@@ -1,67 +1,397 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Amazon Clone</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Clone</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#e3e6e6;
+}
+
+/* Navbar */
+.navbar{
+    height:60px;
+    background:#131921;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-evenly;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:orange;
+}
+
+.address{
+    font-size:13px;
+}
+
+.search{
+    display:flex;
+    width:50%;
+}
+
+.search select{
+    width:50px;
+    border:none;
+}
+
+.search input{
+    width:100%;
+    padding:10px;
+    border:none;
+}
+
+.search button{
+    width:50px;
+    border:none;
+    background:#febd69;
+    cursor:pointer;
+}
+
+.cart{
+    font-size:25px;
+}
+
+/* Menu */
+.menu{
+    background:#232f3e;
+    color:white;
+    display:flex;
+    gap:20px;
+    padding:10px;
+    font-size:14px;
+}
+
+/* Hero Section */
+.hero{
+    height:350px;
+    background:url("https://images.unsplash.com/photo-1519389950473-47ba0277781c") center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.hero-box{
+    background:#0053a6;
+    color:white;
+    width:70%;
+    padding:20px;
+    text-align:center;
+    border-radius:10px;
+}
+
+.hero-box h1{
+    font-size:45px;
+}
+
+.hero-box p{
+    font-size:24px;
+}
+
+/* Product Cards */
+.shop{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    padding:20px;
+    margin-top:-100px;
+}
+
+.box{
+    background:white;
+    padding:15px;
+}
+
+.box h2{
+    margin-bottom:10px;
+}
+
+.box-img{
+    height:250px;
+    background-size:cover;
+    background-position:center;
+    margin-bottom:10px;
+}
+
+.box a{
+    text-decoration:none;
+    color:#007185;
+}
+footer{
+    margin-top:20px;
+}
+
+.foot-panel1{
+    background:#37475a;
+    color:white;
+    height:50px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+}
+
+.foot-panel2{
+    background:#232f3e;
+    color:white;
+    display:flex;
+    justify-content:space-evenly;
+    padding:40px 20px;
+}
+
+.foot-panel2 ul{
+    display:flex;
+    flex-direction:column;
+}
+
+.foot-panel2 p{
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.foot-panel2 a{
+    color:#dddddd;
+    margin:5px 0;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.foot-panel3{
+    background:#232f3e;
+    border-top:1px solid gray;
+    height:70px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.logo-footer{
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.foot-panel4{
+    background:#131a22;
+    color:white;
+    text-align:center;
+    padding:20px;
+    font-size:13px;
+}
+
+.pages{
+    margin-bottom:10px;
+}
+
+/* Responsive */
+@media(max-width:900px){
+    .shop{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+    .shop{
+        grid-template-columns:1fr;
+    }
+
+    .search{
+        width:40%;
+    }
+}
+</style>
 </head>
-<body style="margin:0; font-family:Arial, sans-serif;">
+<body>
 
-    <!-- Header -->
-    <div style="background-color:#131921; color:white; padding:15px; display:flex; justify-content:space-between; align-items:center;">
-        <h2 style="margin:0;">Amazon</h2>
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">amazon<span>.in</span></div>
 
-        <div>
-            <input type="text" id="searchBox"
-                   placeholder="Search products"
-                   style="padding:8px; width:250px;">
-            <button onclick="searchProduct()"
-                    style="padding:8px; background-color:#febd69; border:none; cursor:pointer;">
-                Search
-            </button>
+    <div class="address">
+        Delivering to Ghaziabad<br>
+        <b>Update Location</b>
+    </div>
+
+    <div class="search">
+        <select>
+            <option>All</option>
+        </select>
+
+        <input type="text" placeholder="Search Amazon.in">
+
+        <button>
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+    </div>
+
+    <div>
+        Hello, Sign in<br>
+        <b>Account & Lists</b>
+    </div>
+
+    <div>
+        Returns<br>
+        <b>& Orders</b>
+    </div>
+
+    <div class="cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+    </div>
+</div>
+
+<!-- Menu -->
+<div class="menu">
+    <div><i class="fa-solid fa-bars"></i> All</div>
+    <div>Fresh</div>
+    <div>MX Player</div>
+    <div>Sell</div>
+    <div>Bestsellers</div>
+    <div>Today's Deals</div>
+    <div>Prime</div>
+    <div>Mobiles</div>
+    <div>Electronics</div>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+    <div class="hero-box">
+        <h1>Starting ₹99</h1>
+        <p>Budget Store</p>
+    </div>
+</div>
+
+<!-- Products -->
+<div class="shop">
+
+    <div class="box">
+        <h2>Appliances for your home</h2>
+        <div class="box-img"
+        style="background-image:url('https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800')"></div>
+        <a href="#">See more</a>
+    </div>
+
+    <div class="box">
+        <h2>Revamp your home in style</h2>
+        <div class="box-img"
+        style="background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85');"></div>
+        <a href="#">Explore now</a>
+    </div>
+
+    <div class="box">
+        <h2>Deals on home essentials</h2>
+        <div class="box-img"
+        style="background-image:url('https://images.unsplash.com/photo-1556911220-bff31c812dba');"></div>
+        <a href="#">Shop now</a>
+    </div>
+
+    <div class="box">
+        <h2>Deals on headphones</h2>
+        <div class="box-img"
+        style="background-image:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e');"></div>
+        <a href="#">Buy now</a>
+    </div>
+
+</div>
+<!-- Footer -->
+
+<footer>
+
+    <div class="foot-panel1">
+        Back to Top
+    </div>
+
+    <div class="foot-panel2">
+
+        <ul>
+            <p>Get to Know Us</p>
+            <a>About Us</a>
+            <a>Careers</a>
+            <a>Press Releases</a>
+            <a>Amazon Science</a>
+        </ul>
+
+        <ul>
+            <p>Connect with Us</p>
+            <a>Facebook</a>
+            <a>Twitter</a>
+            <a>Instagram</a>
+        </ul>
+
+        <ul>
+            <p>Make Money with Us</p>
+            <a>Sell on Amazon</a>
+            <a>Affiliate Program</a>
+            <a>Advertise Products</a>
+        </ul>
+
+        <ul>
+            <p>Let Us Help You</p>
+            <a>Your Account</a>
+            <a>Returns Centre</a>
+            <a>Help</a>
+        </ul>
+
+    </div>
+
+    <div class="foot-panel3">
+        <div class="logo-footer">
+            amazon.in
         </div>
     </div>
 
-    <!-- Main Content -->
-    <div style="padding:20px; text-align:center;">
-        <h1>Welcome to Amazon</h1>
-
-        <div style="border:1px solid #ddd; padding:20px; width:300px; margin:auto;">
-            <img src="https://via.placeholder.com/250"
-                 alt="Product"
-                 style="width:100%;">
-
-            <h3>Wireless Headphones</h3>
-            <p>Price: ₹1,999</p>
-
-            <button onclick="addToCart()"
-                    style="background-color:#ffd814; border:none; padding:10px 20px; cursor:pointer;">
-                Add to Cart
-            </button>
+    <div class="foot-panel4">
+        <div class="pages">
+            Conditions of Use |
+            Privacy Notice |
+            Interest-Based Ads
         </div>
 
-        <p id="message" style="color:green; font-weight:bold;"></p>
+        <div class="copyright">
+            © 2026 Amazon Clone. All Rights Reserved.
+        </div>
     </div>
 
-    <!-- Footer -->
-    <div style="background-color:#232f3e; color:white; text-align:center; padding:15px; margin-top:30px;">
-        <p>© 2026 Amazon Clone | Contact Us | Privacy Policy</p>
-    </div>
+</footer>
+<script>
+// Search Button
+document.querySelector("button").addEventListener("click",()=>{
+    let value=document.querySelector("input").value;
 
-    <script>
-        function addToCart() {
-            document.getElementById("message").innerHTML =
-                "Product added to cart successfully!";
-        }
-
-        function searchProduct() {
-            let product = document.getElementById("searchBox").value;
-
-            if(product === "") {
-                alert("Please enter a product name.");
-            } else {
-                alert("Searching for: " + product);
-            }
-        }
-    </script>
+    if(value===""){
+        alert("Enter product name");
+    }else{
+        alert("Searching for: " + value);
+    }
+});
+document.querySelector(".foot-panel1")
+.addEventListener("click", () => {
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+});
+</script>
 
 </body>
 </html>
